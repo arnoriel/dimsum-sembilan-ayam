@@ -1,0 +1,48 @@
+/* 1. Import Google Fonts (Inter untuk modern clean, Playfair untuk sentuhan elegan) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* 2. Tailwind Directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 3. Global Styles & Reset */
+@layer base {
+  html {
+    scroll-behavior: smooth; /* Agar saat klik menu navigasi, scroll-nya halus */
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+    /* 'antialiased' membuat rendering font lebih tajam/tipis (clean look) */
+  }
+}
+
+/* 4. Custom Scrollbar (Opsional: Agar scrollbar browser bawaan tidak merusak estetika) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f5f4; /* stone-100 */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6d3d1; /* stone-300 */
+  border-radius: 5px;
+  border: 2px solid #f5f5f4;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ea580c; /* orange-600 (Warna Brand saat di-hover) */
+}
+
+/* Utilitas tambahan jika diperlukan untuk menyembunyikan scrollbar tapi tetap bisa di-scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
